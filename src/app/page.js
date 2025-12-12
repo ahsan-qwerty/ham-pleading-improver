@@ -1,63 +1,60 @@
-import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
+    <div className="min-h-screen bg-zinc-950 text-zinc-50 flex items-center justify-center px-4">
+      <main className="w-full max-w-3xl rounded-2xl border border-zinc-800 bg-zinc-900/80 p-8 shadow-xl space-y-6">
+        <div>
+          <h1 className="text-2xl font-semibold mb-2">
+            AI Pleading Improver (Tool-Based Demo)
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-sm text-zinc-400">
+            This Next.js app demonstrates a GPT-5.1 tool agent that improves legal pleadings
+            page-by-page using explicit tools, with full transparency into its steps.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+
+        <div className="grid gap-3 sm:grid-cols-3 text-sm">
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/upload"
+            className="rounded-xl border border-zinc-800 bg-zinc-900/80 p-4 hover:bg-zinc-800/80 transition-colors"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
+            <h2 className="font-medium mb-1">1. Upload</h2>
+            <p className="text-xs text-zinc-400">
+              Upload a PDF, DOCX, or TXT pleading. The server splits it into pages.
+            </p>
           </a>
           <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/improve"
+            className="rounded-xl border border-zinc-800 bg-zinc-900/80 p-4 hover:bg-zinc-800/80 transition-colors"
           >
-            Documentation
+            <h2 className="font-medium mb-1">2. Run Agent</h2>
+            <p className="text-xs text-zinc-400">
+              Trigger the GPT-5.1 Tool-Agent to read, plan, rewrite per page, and validate.
+            </p>
           </a>
+          <a
+            href="/results"
+            className="rounded-xl border border-zinc-800 bg-zinc-900/80 p-4 hover:bg-zinc-800/80 transition-colors"
+          >
+            <h2 className="font-medium mb-1">3. Inspect Results</h2>
+            <p className="text-xs text-zinc-400">
+              Review original vs. improved pages and simple line-level diffs.
+            </p>
+          </a>
+        </div>
+
+        <div className="text-xs text-zinc-500 space-y-1">
+          <p>
+            All improvements are written via the{" "}
+            <code className="rounded bg-zinc-900 px-1.5 py-0.5 text-[10px]">
+              write_page
+            </code>{" "}
+            tool after a global plan step. The judge profile is loaded from a static
+            config file and embedded into the system prompt.
+          </p>
+          <p>
+            This makes hallucinations and reasoning attributable to the model itself,
+            not to hidden server-side logic.
+          </p>
         </div>
       </main>
     </div>
